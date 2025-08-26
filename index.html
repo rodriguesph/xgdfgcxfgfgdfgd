@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medidas de Associação em Epidemiologia - Ebook Interativo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: #805ad5;
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            opacity: 0.3;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #805ad5;
+            border-radius: 50%;
+            bottom: -75px;
+            left: -75px;
+            opacity: 0.2;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .summary {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #805ad5;
+        }
+
+        .summary h2 {
+            color: #48bb78;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .summary-item {
+            display: block;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .summary-item:hover {
+            background: #48bb78;
+            color: white;
+            transform: translateX(10px);
+            border-color: #805ad5;
+        }
+
+        .summary-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background: #805ad5;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .summary-item:hover::before {
+            opacity: 1;
+        }
+
+        h2 {
+            color: #48bb78;
+            margin: 30px 0 20px 0;
+            font-size: 1.8em;
+            border-bottom: 3px solid #805ad5;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #805ad5;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+        }
+
+        h4 {
+            color: #48bb78;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e6fffa 0%, #f0fff4 100%);
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+        }
+
+        .formula-box {
+            background: #805ad5;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .example-box {
+            background: #fef5e7;
+            border: 2px solid #805ad5;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .example-box h4 {
+            color: #805ad5;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #48bb78;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #805ad5 0%, #6b46c1 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .question-container {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #805ad5;
+        }
+
+        .question-title {
+            color: #805ad5;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .answer-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .answer-area:focus {
+            outline: none;
+            border-color: #48bb78;
+            box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78 0%, #805ad5 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .completion-message {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #48bb78 0%, #805ad5 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            border: none;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .download-btn {
+            background: white;
+            color: #48bb78;
+            margin-top: 20px;
+        }
+
+        .download-btn:hover {
+            background: #f7fafc;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin: 0 5px;
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: #805ad5;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: #48bb78;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: #805ad5;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📊 Medidas de Associação em Epidemiologia</h1>
+            <p>Guia Prático para Estudantes de Biomedicina</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Sumário -->
+            <div class="section active" id="summary">
+                <div class="summary">
+                    <h2>📋 Sumário Interativo</h2>
+                    <a href="#" class="summary-item" onclick="showSection('page1')">
+                        <span class="emoji">📖</span> Página 1: Introdução e Conceitos Fundamentais
+                    </a>
+                    <a href="#" class="summary-item" onclick="showSection('page2')">
+                        <span class="emoji">🔬</span> Página 2: Tipos de Estudos Epidemiológicos
+                    </a>
+                    <a href="#" class="summary-item" onclick="showSection('page3')">
+                        <span class="emoji">📈</span> Página 3: Risco Relativo (RR) - A Medida Mais Intuitiva
+                    </a>
+                    <a href="#" class="summary-item" onclick="showSection('page4')">
+                        <span class="emoji">🎯</span> Página 4: Odds Ratio (OR) - A Medida Versátil
+                    </a>
+                    <a href="#" class="summary-item" onclick="showSection('page5')">
+                        <span class="emoji">💡</span> Página 5: Medidas de Impacto e Aplicação Prática
+                    </a>
+                    <a href="#" class="summary-item" onclick="showSection('questions')">
+                        <span class="emoji">❓</span> Questões Discursivas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Página 1 -->
+            <div class="section" id="page1">
+                <h2>📖 Página 1: Introdução e Conceitos Fundamentais</h2>
+                
+                <h3>O que é Epidemiologia?</h3>
+                <p>A epidemiologia é a ciência que estuda a distribuição e os determinantes das doenças em populações humanas. Como futuro biomédico, você precisa entender <strong>por que</strong> certas pessoas ficam doentes e outras não, e <strong>quais fatores</strong> influenciam esse processo.</p>
+
+                <h3>Conceitos Básicos Essenciais</h3>
+                
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> Exposição</h4>
+                    <p>Qualquer fator que pode influenciar a saúde</p>
+                    <p><strong>Exemplos:</strong> fumo, exercício físico, medicamentos, poluição</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><span class="emoji">🎯</span> Desfecho</h4>
+                    <p>O evento de saúde que estamos estudando</p>
+                    <p><strong>Exemplos:</strong> câncer de pulmão, diabetes, morte, cura</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><span class="emoji">👥</span> População</h4>
+                    <p>Grupo de pessoas que estamos estudando</p>
+                    <p><strong>Pode ser:</strong> uma cidade, hospital, grupo específico</p>
+                </div>
+
+                <h3>O que são Medidas de Associação?</h3>
+                <p>São <strong>ferramentas matemáticas</strong> que nos ajudam a responder perguntas como:</p>
+                <ul>
+                    <li>"Fumar realmente aumenta o risco de câncer?"</li>
+                    <li>"Quanto a vacina protege contra a doença?"</li>
+                    <li>"Exercitar-se diminui o risco de infarto?"</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>🔍 Analogia Simples</h4>
+                    <p>Imagine que você quer saber se comer muito açúcar causa diabetes. As medidas de associação são como uma "régua" que mede o quão forte é essa relação.</p>
+                </div>
+
+                <h3>Por que são Importantes?</h3>
+                <ol>
+                    <li><strong>Identificar fatores de risco:</strong> O que causa doenças?</li>
+                    <li><strong>Avaliar intervenções:</strong> Tratamentos e vacinas funcionam?</li>
+                    <li><strong>Tomar decisões:</strong> Políticas públicas de saúde</li>
+                    <li><strong>Orientar pacientes:</strong> Baseado em evidências científicas</li>
+                </ol>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showSection('summary')">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('page2')">
+                        Próxima Página <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Página 2 -->
+            <div class="section" id="page2">
+                <h2>🔬 Página 2: Tipos de Estudos Epidemiológicos</h2>
+                
+                <p>Antes de entender as medidas, você precisa conhecer os tipos de estudos que as utilizam:</p>
+
+                <h3>📊 Estudo de Coorte</h3>
+                <div class="highlight-box">
+                    <h4>O que é:</h4>
+                    <p>Acompanha um grupo de pessoas ao longo do tempo</p>
+                    <img src="img/foto.jpg" width="150px" />
+                    <h4>Como funciona:</h4>
+                    <ol>
+                        <li>Seleciona pessoas <strong>sem a doença</strong></li>
+                        <li>Divide em <strong>expostos</strong> e <strong>não expostos</strong></li>
+                        <li>A                        <li>Acompanha por meses/anos</li>
+                        <li>Conta quantos desenvolvem a doença</li>
+                    </ol>
+                </div>
+
+                <div class="example-box">
+                    <h4>🔍 Exemplo Prático</h4>
+                    <p>Acompanhar 1000 fumantes e 1000 não fumantes por 10 anos e ver quantos desenvolvem câncer de pulmão em cada grupo</p>
+                </div>
+
+                <h3>📊 Estudo Caso-Controle</h3>
+                <div class="highlight-box">
+                    <h4>O que é:</h4>
+                    <p>Compara pessoas com doença (casos) com pessoas sem doença (controles)</p>
+                    
+                    <h4>Como funciona:</h4>
+                    <ol>
+                        <li>Seleciona <strong>casos</strong> (pessoas com a doença)</li>
+                        <li>Seleciona <strong>controles</strong> (pessoas sem a doença)</li>
+                        <li>Investiga exposições passadas em ambos os grupos</li>
+                    </ol>
+                </div>
+
+                <div class="example-box">
+                    <h4>🔍 Exemplo Prático</h4>
+                    <p>100 pessoas com infarto (casos) + 100 pessoas sem infarto (controles). Pergunta: "Vocês fumavam?"</p>
+                </div>
+
+                <h3>📊 Estudo Transversal</h3>
+                <div class="highlight-box">
+                    <h4>O que é:</h4>
+                    <p>"Fotografia" de um momento específico</p>
+                    
+                    <h4>Como funciona:</h4>
+                    <ol>
+                        <li>Avalia exposição e doença <strong>simultaneamente</strong></li>
+                        <li>Como uma pesquisa de opinião</li>
+                    </ol>
+                </div>
+
+                <div class="example-box">
+                    <h4>🔍 Exemplo Prático</h4>
+                    <p>Pesquisa em uma cidade: "Você fuma?" e "Tem asma?"</p>
+                </div>
+
+                <h3>Qual Medida Usar em Cada Estudo?</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Estudo</th>
+                            <th>Medida Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Coorte</td>
+                            <td>Risco Relativo (RR)</td>
+                        </tr>
+                        <tr>
+                            <td>Caso-Controle</td>
+                            <td>Odds Ratio (OR)</td>
+                        </tr>
+                        <tr>
+                            <td>Transversal</td>
+                            <td>Razão de Prevalência (RP)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showSection('summary')">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('page3')">
+                        Próxima Página <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Página 3 -->
+            <div class="section" id="page3">
+                <h2>📈 Página 3: Risco Relativo (RR) - A Medida Mais Intuitiva</h2>
+
+                <h3>O que é o Risco Relativo?</h3>
+                <p>O RR compara o <strong>risco de adoecer</strong> entre pessoas expostas e não expostas a um fator.</p>
+
+                <div class="formula-box">
+                    <strong>Fórmula simples:</strong><br>
+                    RR = Risco nos expostos ÷ Risco nos não expostos
+                </div>
+
+                <h3>Exemplo Prático Detalhado</h3>
+                <div class="example-box">
+                    <h4>🚬 Situação: Estudo sobre fumo e câncer de pulmão</h4>
+                    
+                    <p><strong>Dados do estudo:</strong></p>
+                    <ul>
+                        <li>1000 fumantes: 50 desenvolveram câncer (5%)</li>
+                        <li>1000 não fumantes: 5 desenvolveram câncer (0,5%)</li>
+                    </ul>
+
+                    <div class="formula-box">
+                        <strong>Cálculo:</strong><br>
+                        RR = 5% ÷ 0,5% = 10
+                    </div>
+                </div>
+
+                <h3>Como Interpretar o RR?</h3>
+                
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> RR = 1: Não há associação</h4>
+                    <p><strong>Exemplo:</strong> RR = 1,0 → Exposição não influencia o risco</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> RR > 1: Fator de risco (aumenta o risco)</h4>
+                    <p><strong>Exemplo:</strong> RR = 2,0 → Expostos têm 2x mais risco</p>
+                    <p><strong>Exemplo:</strong> RR = 10 → Expostos têm 10x mais risco</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> RR < 1: Fator de proteção (diminui o risco)</h4>
+                    <p><strong>Exemplo:</strong> RR = 0,5 → Expostos têm metade do risco</p>
+                    <p><strong>Exemplo:</strong> RR = 0,2 → Expostos têm 80% menos risco</p>
+                </div>
+
+                <h3>Tabela 2x2 para Calcular RR</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Doentes</th>
+                            <th>Não Doentes</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Expostos</strong></td>
+                            <td>a</td>
+                            <td>b</td>
+                            <td>a+b</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Não Expostos</strong></td>
+                            <td>c</td>
+                            <td>d</td>
+                            <td>c+d</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="formula-box">
+                    <strong>Fórmulas:</strong><br>
+                    • Risco nos expostos = a/(a+b)<br>
+                    • Risco nos não expostos = c/(c+d)<br>
+                    • RR = [a/(a+b)] ÷ [c/(c+d)]
+                </div>
+
+                <h3>Limitações do RR</h3>
+                <ul>
+                    <li>Só pode ser calculado em estudos de coorte</li>
+                    <li>Precisa acompanhar pessoas ao longo do tempo</li>
+                    <li>Mais caro e demorado que outros estudos</li>
+                </ul>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showSection('summary')">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('page4')">
+                        Próxima Página <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Página 4 -->
+            <div class="section" id="page4">
+                <h2>🎯 Página 4: Odds Ratio (OR) - A Medida Versátil</h2>
+
+                <h3>O que é o Odds Ratio?</h3>
+                <p>O OR compara as <strong>chances</strong> (odds) de exposição entre casos e controles. É mais complexo que o RR, mas muito útil!</p>
+
+                <h3>Entendendo "Odds" (Chances)</h3>
+                <div class="highlight-box">
+                    <p><strong>Odds</strong> é diferente de probabilidade:</p>
+                    <ul>
+                        <li><strong>Probabilidade:</strong> 2 em 10 pessoas = 20%</li>
+                        <li><strong>Odds:</strong> 2 pessoas doentes para 8 saudáveis = 2:8 = 0,25</li>
+                    </ul>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Fórmula do odds:</strong><br>
+                    Odds = Número de eventos ÷ Número de não-eventos
+                </div>
+
+                <h3>Calculando o OR</h3>
+                <div class="formula-box">
+                    <strong>Fórmula para tabela 2x2:</strong><br>
+                    OR = (a × d) ÷ (b × c)
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Casos</th>
+                            <th>Controles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Expostos</strong></td>
+                            <td>a</td>
+                            <td>b</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Não Expostos</strong></td>
+                            <td>c</td>
+                            <td>d</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo Prático do OR</h3>
+                <div class="example-box">
+                    <h4>🍺 Estudo: Relação entre consumo de álcool e cirrose</h4>
+                    
+                    <p><strong>Dados:</strong></p>
+                    <ul>
+                        <li>100 casos de cirrose: 80 bebiam álcool, 20 não bebiam</li>
+                        <li>100 controles: 30 bebiam álcool, 70 não bebiam</li>
+                    </ul>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Casos</th>
+                                <th>Controles</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bebem álcool</strong></td>
+                                <td>80</td>
+                                <td>30</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Não bebem</strong></td>
+                                <td>20</td>
+                                <td>70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="formula-box">
+                        <strong>Cálculo:</strong><br>
+                        OR = (80 × 70) ÷ (30 × 20) = 5600 ÷ 600 = 9,33
+                    </div>
+                </div>
+
+                <h3>Interpretação do OR</h3>
+                
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> OR = 1: Não há associação</h4>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> OR > 1: Fator de risco</h4>
+                    <p>OR = 9,33 → Pessoas que bebem têm 9,33 vezes mais chances de ter cirrose</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4><span class="emoji">🔹</span> OR < 1: Fator de proteção</h4>
+                </div>
+
+                <h3>Vantagens do OR</h3>
+                <ul>
+                    <li>✅ Pode ser usado em estudos caso-controle</li>
+                    <li>✅ Mais rápido e barato de calcular</li>
+                    <li>✅ Aproxima-se do RR quando a doença é rara</li>
+                    <li>✅ Permite análises estatísticas complexas</li>
+                </ul>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showSection('summary')">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('page5')">
+                        Próxima Página <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Página 5 -->
+            <div class="section" id="page5">
+                <h2>💡 Página 5: Medidas de Impacto e Aplicação Prática</h2>
+
+                <h3>Além da Associação: Medindo o Impacto</h3>
+                <p>Saber que existe associação é importante, mas também precisamos saber <strong>quanto</strong> essa exposição impacta a população.</p>
+
+                <h3><span class="emoji">🔹</span> Risco Atribuível (RA)</h3>
+                <div class="highlight-box">
+                    <h4>O que mede:</h4>
+                    <p>Quanto do risco pode ser "culpa" da exposição</p>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Fórmula:</strong><br>
+                    RA = Incidência nos expostos - Incidência nos não expostos
+                </div>
+
+                <div class="example-box">
+                    <h4>🔍 Exemplo</h4>
+                    <ul>
+                        <li>Fumantes: 5% têm câncer</li>
+                        <li>Não fumantes: 0,5% têm câncer</li>
+                        <li>RA = 5% - 0,5% = 4,5%</li>
+                    </ul>
+                    <p><strong>Interpretação:</strong> 4,5% dos casos de câncer em fumantes podem ser atribuídos ao cigarro.</p>
+                </div>
+
+                <h3><span class="emoji">🔹</span> Risco Atribuível Percentual (RA%)</h3>
+                
+                <div class="formula-box">
+                    <strong>Fórmula:</strong><br>
+                    RA% = [(RR - 1) ÷ RR] × 100
+                </div>
+
+                <div class="example-box">
+                    <h4>🔍 Exemplo com RR = 10</h4>
+                    <div class="formula-box">
+                        RA% = [(10 - 1) ÷ 10] × 100 = 90%
+                    </div>
+                    <p><strong>Interpretação:</strong> 90% dos casos de câncer em fumantes são devido ao cigarro.</p>
+                </div>
+
+                <h3>Intervalos de Confiança - Por que são Importantes?</h3>
+                <p>Todo resultado tem <strong>incerteza</strong>. O Intervalo de Confiança (IC) nos diz quão confiável é nosso resultado.</p>
+
+                <div class="example-box">
+                    <h4>🔍 Exemplo</h4>
+                    <p>RR = 2,5 (IC 95%: 1,8 - 3,4)</p>
+                    <p><strong>Interpretação:</strong> Temos 95% de confiança que o verdadeiro RR está entre 1,8 e 3,4</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>⚠️ Regra importante:</h4>
+                    <p>Se o IC incluir 1,0, a associação pode não ser real!</p>
+                </div>
+
+                <h3>Checklist para Avaliar uma Medida de Associação</h3>
+                <ol>
+                    <li>✅ Qual tipo de estudo foi usado?</li>
+                    <li>✅ A medida é apropriada para o estudo?</li>
+                    <li>✅ O resultado é estatisticamente significativo?</li>
+                    <li>✅ O IC é estreito (precisão) ou largo (imprecisão)?</li>
+                    <li>✅ O resultado faz sentido biologicamente?</li>
+                </ol>
+
+                <h3>Aplicação na Prática Clínica</h3>
+                <div class="highlight-box">
+                    <h4>Como biomédico, você usará essas medidas para:</h4>
+                    <ul>
+                        <li>Interpretar artigos científicos</li>
+                        <li>Avaliar novos tratamentos</li>
+                        <li>Orientar condutas laboratoriais</li>
+                        <li>Participar de pesquisas</li>
+                        <li>Tomar decisões baseadas em evidências</li>
+                    </ul>
+                </div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showSection('summary')">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('questions')">
+                        Questões Discursivas <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Questões -->
+            <div class="section" id="questions">
+                <h2>❓ Questões Discursivas para Fixação</h2>
+
+                <div class="question-container">
+                    <div class="question-title">Questão 1</div>
+                    <div class="question-text">
+                        <p>Um estudo de coorte acompanhou 2000 pessoas por 5 anos para avaliar a relação entre sedentarismo e diabetes tipo 2. Os resultados foram:</p>
+                        <ul>
+                            <li>Sedentários (1000 pessoas): 100 desenvolveram diabetes</li>
+                            <li>Ativos (1000 pessoas): 25 desenvolveram diabetes</li>
+                        </ul>
+                        <p><strong>a)</strong> Calcule o Risco Relativo (RR)</p>
+                        <p><strong>b)</strong> Interprete o resultado encontrado</p>
+                        <p><strong>c)</strong> Calcule o Risco Atribuível (RA)</p>
+                    </div>
+                    <textarea class="answer-area" id="answer1" placeholder="Digite sua resposta aqui..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-title">Questão 2</div>
+                    <div class="question-text">
+                        <p>Explique por que não podemos calcular o Risco Relativo em um estudo caso-controle. Qual medida de associação devemos usar neste tipo de estudo e por quê?</p>
+                    </div>
+                    <textarea class="answer-area" id="answer2" placeholder="Digite sua resposta aqui..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-title">Questão 3</div>
+                    <div class="question-text">
+                        <p>Um estudo encontrou OR = 0,3 (IC 95%: 0,1 - 0,8) para a associação entre uso de vitamina D e infecções respiratórias.</p>
+                        <p><strong>a)</strong> Interprete este resultado</p>
+                        <p><strong>b)</strong> O resultado é estatisticamente significativo? Justifique</p>
+                        <p><strong>c)</strong> A vitamina D é um fator de risco ou proteção?</p>
+                    </div>
+                    <textarea class="answer-area" id="answer3" placeholder="Digite sua resposta aqui..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-title">Questão 4</div>
+                    <div class="question-text">
+                        <p>Descreva as principais diferenças entre Risco Relativo (RR) e Odds Ratio (OR), incluindo:</p>
+                        <ul>
+                            <li>Quando cada um deve ser usado</li>
+                            <li>Como são calculados</li>
+                            <li>Suas limitações</li>
+                        </ul>
+                    </div>
+                    <textarea class="answer-area" id="answer4" placeholder="Digite sua resposta aqui..."></textarea>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-title">Questão 5</div>
+                    <div class="question-text">
+                        <p>Um pesquisador encontrou RR = 4,0 para a associação entre exposição ocupacional a amianto e mesotelioma. O Risco Atribuível Percentual foi de 75%.</p>
+                        <p><strong>a)</strong> Explique o que significa RR = 4,0</p>
+                        <p><strong>b)</strong> Interprete o que representa o RA% = 75%</p>
+                        <p><strong>c)</strong> Qual a importância prática desses resultados para a saúde pública?</p>
+                    </div>
+                    <textarea class="answer-area" id="answer5" placeholder="Digite sua resposta aqui..."></textarea>
+                </div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showSection('summary')">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                    <button class="btn btn-primary" onclick="finishEbook()">
+                        Finalizar Ebook <span>🎉</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conclusão -->
+            <div class="section" id="completion">
+                <div class="completion-message">
+                    <h2>🎉 Parabéns! Você concluiu o ebook!</h2>
+                    <p>Você agora possui conhecimentos fundamentais sobre Medidas de Associação em Epidemiologia!</p>
+                    <p>Continue estudando e aplicando esses conceitos em sua jornada acadêmica! 📚🧬</p>
+                    
+                    <button class="btn download-btn" onclick="generatePDF()">
+                        <span>📄</span> Baixar Respostas em PDF
+                    </button>
+                    
+                    <button class="btn btn-secondary" onclick="showSection('summary')" style="margin-top: 15px;">
+                        <span>←</span> Voltar ao Sumário
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 'summary';
+        const totalSections = 6; // summary + 5 páginas + questions
+
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar seção atual
+            document.getElementById(sectionId).classList.add('active');
+            currentSection = sectionId;
+
+            // Atualizar barra de progresso
+            updateProgress(sectionId);
+
+            // Scroll para o topo
+            window.scrollTo(0, 0);
+        }
+
+        function updateProgress(sectionId) {
+            const progressFill = document.getElementById('progressFill');
+            let progress = 0;
+
+            switch(sectionId) {
+                case 'summary': progress = 0; break;
+                case 'page1': progress = 16.67; break;
+                case 'page2': progress = 33.33; break;
+                case 'page3': progress = 50; break;
+                case 'page4': progress = 66.67; break;
+                case 'page5': progress = 83.33; break;
+                case 'questions': progress = 100; break;
+                case 'completion': progress = 100; break;
+            }
+
+            progressFill.style.width = progress + '%';
+        }
+
+        function finishEbook() {
+            // Verificar se pelo menos uma questão foi respondida
+            const answers = [];
+            for(let i = 1; i <= 5; i++) {
+                const answer = document.getElementById(`answer${i}`).value.trim();
+                answers.push(answer);
+            }
+
+            const hasAnswers = answers.some(answer => answer.length > 0);
+            
+            if(!hasAnswers) {
+                alert('Por favor, responda pelo menos uma questão antes de finalizar!');
+                return;
+            }
+
+            // Mostrar tela de conclusão
+            showSection('completion');
+            
+            // Lançar confetes
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            // Confete colorido
+            const colors = ['#48bb78', '#805ad5', '#38a169', '#6b46c1'];
+            
+            // Múltiplas explosões de confete
+            for(let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 100,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: colors
+                    });
+                }, i * 300);
+            }
+
+            // Confete dos lados
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 500);
+        }
+
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Configurar fonte
+            doc.setFont('helvetica');
+            
+            // Título
+            doc.setFontSize(18);
+            doc.setTextColor(72, 187, 120);
+            doc.text('Respostas - Medidas de Associação em Epidemiologia', 20, 20);
+            
+            // Data
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            const today = new Date().toLocaleDateString('pt-BR');
+            doc.text(`Data: ${today}`, 20, 35);
+
+            let yPosition = 50;
+
+            // Adicionar respostas
+            for(let i = 1; i <= 5; i++) {
+                const answer = document.getElementById(`answer${i}`).value.trim();
+                
+                if(yPosition > 250) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+
+                // Título da questão
+                doc.setFontSize(14);
+                doc.setTextColor(128, 90, 213);
+                doc.text(`Questão ${i}:`, 20, yPosition);
+                yPosition += 10;
+
+                // Resposta
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                
+                if(answer) {
+                    const lines = doc.splitTextToSize(answer, 170);
+                    doc.text(lines, 20, yPosition);
+                    yPosition += (lines.length * 5) + 10;
+                } else {
+                    doc.setTextColor(150, 150, 150);
+                    doc.text('Não respondida', 20, yPosition);
+                    yPosition += 15;
+                }
+
+                yPosition += 5;
+            }
+
+            // Salvar PDF
+            doc.save('respostas-medidas-associacao.pdf');
+        }
+
+        // Inicializar
+        updateProgress('summary');
+    </script>
+</body>
+</html>
