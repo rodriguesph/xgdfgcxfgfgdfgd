@@ -8,3 +8,8 @@
 ## Skills instaladas
 | Skill | Data | Status |
 |---|---|---|
+| `terceiros/instagram-agent` | 2026-12-10 | aguardando: falta saber onde o agente roda |
+| `humanizador-pt` | 2026-12-10 | aguardando: falta saber onde o agente roda |
+| `terceiros/marketing-psychology` | 2026-12-10 | aguardando: falta saber onde o agente roda |
+| `pesquisa-tendencias` | 2026-12-10 | aguardando: falta saber onde o agente roda |
+| `design-sem-cara-de-ia` | 2026-12-10 | aguardando: falta saber onde o agente roda |

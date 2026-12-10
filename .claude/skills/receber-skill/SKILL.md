@@ -26,6 +26,16 @@ Ele tenta baixar metadados (legenda, autor, hashtags), o vídeo, 1 frame a cada 
 - Leia `info.txt` (legenda/descrição costuma ter o nome da ferramenta, repositório ou prompt).
 - Olhe os frames (`frames/*.jpg`) com a ferramenta Read: texto na tela, terminal, nomes de repos.
 - Leia `transcricao.txt` se existir.
+- Para ver os frames de uma vez, monte uma folha de contato:
+  `ffmpeg -pattern_type glob -i "<saida>/frames/*.jpg" -vf "scale=300:-1,tile=6x6" -frames:v 1 folha.jpg`
+
+**Lições da 1ª rodada (2026-12-10):**
+- A legenda quase sempre já traz os nomes das skills; o vídeo só é necessário quando ela diz
+  "comenta X que eu te mando". Leia `info.txt` primeiro e só olhe os frames se faltar informação.
+- O vídeo vem de servidores `scontent-*.cdninstagram.com` que variam. Se um novo for bloqueado,
+  peça para liberar aquele endereço exato no ambiente (o pedido aparece para o usuário aprovar).
+- A transcrição precisa baixar o modelo de `huggingface.co` (bloqueado hoje): use os frames.
+- Para ler um repositório público, `git clone --depth 1` funciona; `gh api repos/...` não.
 
 **Se o download falhar** (Instagram costuma exigir login ou estar bloqueado pela rede):
 - Tente o link via agente `web-fetch` (às vezes a legenda vem nas meta tags).

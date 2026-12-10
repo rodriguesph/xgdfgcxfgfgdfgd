@@ -27,7 +27,7 @@ if f:
             if d.get(k): w.write(f"{k}: {d[k]}\n")
 PY
 
-VID=$(ls "$OUT"/video.* 2>/dev/null | grep -v '\.json$' | head -1)
+VID=$(ls "$OUT"/video.* 2>/dev/null | grep -Ev '\.(json|description)$' | head -1)
 if [ -n "$VID" ]; then
   ffmpeg -loglevel error -i "$VID" -vf "fps=1/2,scale=720:-1" "$OUT/frames/f_%03d.jpg"
   ffmpeg -loglevel error -i "$VID" -vn -ac 1 -ar 16000 "$OUT/audio.wav"
