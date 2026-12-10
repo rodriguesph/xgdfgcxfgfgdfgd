@@ -6,8 +6,8 @@
 
 | Skill do vídeo | Vale? | Decisão |
 |---|---|---|
-| Chief of Staff (divide tarefa em vários agentes) | não agora | é o papel deste hub; o Claude Code já roda subagentes em paralelo |
-| Anatomy (modelo 3D explorável de um conceito) | talvez | ideia boa para o Mundo Potter; sem repo identificado — aguardar |
-| Teach (aula com quiz, continua de onde parou) | **sim** | → `skills/aula-interativa` |
+| Chief of Staff (divide tarefa em vários agentes) | vem junto | é do Matt Pocock (mattpocock/skills, "in-progress"); entra com o `kit-programacao` |
+| Anatomy (modelo 3D explorável de um conceito) | **sim** | → `skills/anatomia-interativa` (wheresryan22/anatomy, MIT) |
+| Teach (aula com quiz, continua de onde parou) | **sim** | → `skills/aula-interativa`; original é do Matt Pocock (mattpocock/skills) |
 | Marketing Psychology (71 modelos mentais) | **sim** | → `terceiros/marketing-psychology` (HaydenLundin, MIT) |
 | Last 30 Days (o que estão falando no mês) | **sim** | → `skills/pesquisa-tendencias` (mvanhorn/last30days-skill, MIT) |

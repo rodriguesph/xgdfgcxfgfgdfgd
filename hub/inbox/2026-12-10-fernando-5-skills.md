@@ -8,6 +8,6 @@
 |---|---|---|
 | Hallmark (Nutlope/hallmark) | **sim** | → `skills/design-sem-cara-de-ia` |
 | Impeccable (pbakaus/impeccable) | **sim** | → `skills/design-sem-cara-de-ia` |
-| Ponytail (código mínimo) | não agora | é para programação; útil só se algum agente virar projeto de código |
-| Skills do Matt Pocock | não agora | idem: processo de engenharia de software |
-| Security Audit (Cloudflare) | não agora | idem: auditoria de código; reavaliar se publicarmos apps |
+| Ponytail (código mínimo) | **sim** | → `skills/kit-programacao` (para o Praxis) |
+| Skills do Matt Pocock | **sim** | → `skills/kit-programacao` |
+| Security Audit (Cloudflare) | **sim, sob demanda** | → `skills/kit-programacao` (caro: US$ 17–51 por auditoria completa) |

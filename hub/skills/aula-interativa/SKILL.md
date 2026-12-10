@@ -1,7 +1,7 @@
 ---
 name: aula-interativa
 description: Transforma um assunto, documento ou projeto em uma aula/e-book interativo de uma página HTML, com explicações curtas, figuras, quizzes e progresso salvo. Use para "me ensina X", "transforma isso num curso", e-book interativo, material de aula, quiz temático (ex.: quiz do Mundo Potter).
-fonte: Reels @natmoraesd (skill "teach", instagram.com/reel/DgtIrINxefC) e @rtera.techlab ("Codebase to Course", instagram.com/reel/DfkRdSYjBAF) · ideia de github.com/zarazhangrui/codebase-to-course (sem licença declarada: nada copiado, escrito do zero)
+fonte: Reels @natmoraesd (skill "teach" = github.com/mattpocock/skills/skills/productivity/teach, MIT, de544d8) e @rtera.techlab ("Codebase to Course", instagram.com/reel/DfkRdSYjBAF; github.com/zarazhangrui/codebase-to-course, sem licença: nada copiado) · versão nossa escrita do zero
 ---
 
 # Aula interativa
@@ -24,3 +24,8 @@ Entrada: "me ensina juros compostos" → 6 aulas, a 1ª com gráfico de barras d
 1% ao mês e o quiz "o que rende mais em 10 anos?".
 
 Referência de estilo que já temos: o e-book `index.html` (Medidas de Associação em Epidemiologia) na raiz deste repositório.
+
+## Alternativa: a original
+A "teach" mostrada no Reels é do Matt Pocock (vem no plugin `mattpocock-skills`, ver `kit-programacao`).
+Ela ensina dentro do próprio projeto, com MISSAO e registro de aprendizado. Para figuras exploráveis
+dentro da aula, use `anatomia-interativa`.
