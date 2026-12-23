@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');const S='/tmp/claude-0/s/444296132617/scratchpad/';(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+S+'w/pdf.html');await p.evaluate(()=>document.fonts.ready);await p.pdf({path:S+'out.pdf',width:'1600px',height:'900px',printBackground:true,preferCSSPageSize:true});await b.close()})()
