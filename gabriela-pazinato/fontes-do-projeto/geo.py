@@ -1,6 +1,13 @@
 import sys,json;sys.path.insert(0,'/tmp/claude-0/s/444296132617/scratchpad/w')
 from l2 import *
 import uharfbuzz as hb
+from post2 import post
+from shapely.affinity import translate as _t
+_f=lambda g:_t(g,11,0)
+PK=dict(A=16,ptop=22,pbot=112,gcy=122,gr=60,gx=62,barx=66,cut=(82,94))
+OLDP=SY['postura'][0]
+SY['postura']=([(c,_f(g)) for c,g in post(**PK,thin=7,thick=16)],None)
+SMALLP=[(c,_f(g)) for c,g in post(**PK,thin=10.5,thick=19,sw=10,tip=4)]
 from shapely.affinity import translate,scale
 F='/tmp/claude-0/s/444296132617/scratchpad/fonts/'
 def tgeo(font,s,size,x,y,track=0,wght=None,mid=False):
@@ -26,14 +33,14 @@ def tgeo(font,s,size,x,y,track=0,wght=None,mid=False):
     return gl,w
 ST={'abraco':('tenor.ttf',None,'Gabriela Pazinato',58,.5,'Fisioterapeuta osteopata',23,1.2,'tenor.ttf',None),
 'contorno':('fra.ttf',300,'Gabriela Pazinato',58,0,'Fisioterapeuta osteopata',22,1.2,'fig.ttf',400),
-'postura':('mar.ttf',None,'GABRIELA PAZINATO',46,7,'FISIOTERAPEUTA OSTEOPATA',17,5,'mar.ttf',None),
+'postura':('mar.ttf',None,'GABRIELA PAZINATO',46,7,'FISIOTERAPEUTA OSTEOPATA',21.5,4.2,'mar.ttf',None),
 'broto':('urb.ttf',500,'Gabriela Pazinato',58,.5,'Fisioterapeuta osteopata',23,1.4,'urb.ttf',500)}
 OR=['abraco','contorno','postura','broto']
 def lay(k,kind):
     f,wg,n,s,t,sb,s2,t2,f2,wg2=ST[k];S=SY[k][0]
     if kind=='sym':return 200,200,[(c,g) for c,g in S],[]
     if kind=='v':
-        a,w=tgeo(f,n,s,310,292,t,wg,True);b,_=tgeo(f2,sb,s2,310,334,t2,wg2,True)
+        a,w=tgeo(f,n,s,310,292,t,wg,True);b,_=tgeo(f2,sb,s2,310,335,t2,wg2,True)
         return 620,350,[(c,translate(g,210,8)) for c,g in S],a+b
     a,w=tgeo(f,n,s,232,98,t,wg);b,w2=tgeo(f2,sb,s2,234,142,t2,wg2)
     return 240+w,200,[(c,g) for c,g in S],a+b
